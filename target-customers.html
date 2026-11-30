@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Who are our target customers?</title>
+  <title>Services</title>
   <link rel="stylesheet" href="https://phcommercialkitchen.com/assets/css/site.css?v=1794905600">
   <style>
+    .section { padding: 1.5rem 0 3rem; }
     .rich-text-body.prose.rich-content-scope { max-width: 100% !important; }
     .rich-content-scope .ph-svc {
       --ph-orange: #e67e22;
@@ -19,54 +20,60 @@
       min-width: 0;
     }
     .rich-content-scope .ph-svc * { box-sizing: border-box; }
-    .rich-content-scope .ph-svc p { color: var(--ph-text); line-height: 1.7; }
-    .rich-content-scope .ph-svc h2 {
-      color: var(--ph-steel);
-      margin: 0 0 0.85rem;
-      font-size: clamp(1.3rem, 3.4vw, 1.7rem);
-    }
-    .rich-content-scope .ph-svc h3 {
-      color: var(--ph-steel);
-      margin: 0 0 0.4rem !important;
-      font-size: 1.02rem;
-    }
-    .rich-content-scope .ph-svc-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin: 1rem 0 1.35rem;
-    }
-    .rich-content-scope .ph-svc-card {
-      margin: 0;
-      background: var(--ph-soft);
-      border: 1px solid var(--ph-line);
-      border-radius: 12px;
-      padding: 1.15rem 1.05rem 1.2rem;
-    }
+    .rich-content-scope .ph-svc p,
+    .rich-content-scope .ph-svc li,
+    .rich-content-scope .ph-svc td { color: var(--ph-text); line-height: 1.7; }
+    .rich-content-scope .ph-svc h2 { color: var(--ph-steel); margin: 2.1rem 0 .85rem; font-size: clamp(1.3rem, 3.4vw, 1.7rem); }
+    .rich-content-scope .ph-svc h3 { color: var(--ph-steel); margin: 0 0 .4rem !important; font-size: 1.02rem; }
+    .rich-content-scope .ph-svc-lead { font-size: 1.08rem; max-width: 68ch; margin: 0 0 1.25rem; }
+    .rich-content-scope .ph-svc-stats { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0 0 1.5rem; }
+    .rich-content-scope .ph-svc-stat { background: var(--ph-steel); color: #fff; border-radius: 12px; padding: 1.05rem 1rem; text-align: center; }
+    .rich-content-scope .ph-svc-stat strong { display: block; font-size: clamp(1.45rem, 4.6vw, 1.9rem); line-height: 1.1; color: var(--ph-orange); margin-bottom: .3rem; }
+    .rich-content-scope .ph-svc-stat span { color: #cbd5e1; font-size: .9rem; }
+    .rich-content-scope .ph-svc-photos { display: grid; grid-template-columns: 1fr; gap: .85rem; margin: 0 0 1.75rem; }
+    .rich-content-scope .ph-svc-photo { margin: 0; background: var(--ph-soft); border: 1px solid var(--ph-line); border-radius: 12px; overflow: hidden; }
+    .rich-content-scope .ph-svc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; margin: 0 !important; border-radius: 0 !important; }
+    .rich-content-scope .ph-svc-photo figcaption { padding: .65rem .8rem .8rem; font-size: .86rem; color: var(--ph-muted); margin: 0; }
+    .rich-content-scope .ph-svc-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1rem 0 1.35rem; }
+    .rich-content-scope .ph-svc-card { margin: 0; background: var(--ph-soft); border: 1px solid var(--ph-line); border-radius: 12px; padding: 1.15rem 1.05rem 1.2rem; min-width: 0; }
     .rich-content-scope .ph-svc-card p { margin: 0; }
-    .rich-content-scope .ph-svc-ico {
-      width: 2.6rem;
-      height: 2.6rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ph-cream);
-      border-radius: 10px;
-      color: var(--ph-orange);
-      margin: 0 0 0.7rem;
-    }
+    .rich-content-scope .ph-svc-num { display: block; font-weight: 700; color: var(--ph-orange); letter-spacing: .08em; font-size: .78rem; margin-bottom: .45rem; }
+    .rich-content-scope .ph-svc-ico { width: 2.6rem; height: 2.6rem; display: flex; align-items: center; justify-content: center; background: var(--ph-cream); border-radius: 10px; color: var(--ph-orange); margin: 0 0 .7rem; }
+    .rich-content-scope .ph-svc-ico svg { width: 1.25rem; height: 1.25rem; display: block; }
+    .rich-content-scope .ph-svc-card .ph-svc-num + .ph-svc-ico { margin-top: .1rem; }
+    .rich-content-scope .ph-svc-process { display: grid; grid-template-columns: 1fr; gap: .85rem; margin: 1rem 0 1.5rem; }
+    .rich-content-scope .ph-svc-step { position: relative; margin: 0; background: #fff; border: 1px solid var(--ph-line); border-radius: 12px; padding: 1.15rem 1rem 1.2rem; text-align: left; min-width: 0; }
+    .rich-content-scope .ph-svc-step p { margin: 0; }
+    .rich-content-scope .ph-svc-step-n { position: absolute; top: .85rem; right: .9rem; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--ph-orange); color: #fff; font-size: .78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .rich-content-scope .ph-svc-step .ph-svc-ico { background: var(--ph-cream); }
+    .rich-content-scope .ph-svc-table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; -webkit-overflow-scrolling: touch; }
+    .rich-content-scope .ph-svc-table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: .94rem; }
+    .rich-content-scope .ph-svc-table th,
+    .rich-content-scope .ph-svc-table td { border: 1px solid var(--ph-line); padding: .7rem .75rem; text-align: left; vertical-align: top; }
+    .rich-content-scope .ph-svc-table th { background: var(--ph-steel); color: #fff; font-weight: 600; }
+    .rich-content-scope .ph-svc-table th:nth-child(2) { background: #c5650f; }
+    .rich-content-scope .ph-svc-table tr:nth-child(even) td { background: var(--ph-soft); }
+    .rich-content-scope .ph-svc-check { margin: .2rem 0 1rem; padding-left: 1.15rem; }
+    .rich-content-scope .ph-svc-check li { margin: .32rem 0; }
+    .rich-content-scope .ph-svc-faq { display: grid; gap: .75rem; margin: 1rem 0 1.35rem; }
+    .rich-content-scope .ph-svc-qa { background: #fff; border: 1px solid var(--ph-line); border-radius: 12px; padding: 1rem 1.05rem; }
+    .rich-content-scope .ph-svc-qa p { margin: 0; }
+    .rich-content-scope .ph-svc-cta { background: var(--ph-steel); color: #fff; border-radius: 12px; padding: 1.35rem 1.15rem; margin: 1.5rem 0 .25rem; }
+    .rich-content-scope .ph-svc-cta h2 { color: #fff; margin: 0 0 .5rem; }
+    .rich-content-scope .ph-svc-cta p { color: #cbd5e1; margin: 0; }
+    .rich-content-scope .ph-svc-btn { display: inline-block; background: var(--ph-orange); color: #fff !important; text-decoration: none !important; font-weight: 700; border-radius: 8px; padding: .8rem 1.2rem; margin-top: .95rem; }
+    .rich-content-scope .ph-svc-btn:hover { background: #c5650f; }
 
-    /* Card photo: keep the requested ~400px width, but never wider than the card,
-       and crop the square source to a short banner so the card stays balanced. */
-    .rich-content-scope .ph-svc-card-photo {
-      width: min(100%, 400px);
-      height: 210px;
-      margin: 0 auto 0.9rem;
+    /* Shared frame so card and step photos stay centered and the same height in a row. */
+    .rich-content-scope .ph-svc-card-photo,
+    .rich-content-scope .ph-svc-step-photo {
+      margin: 0 0 .85rem;
       border-radius: 10px;
       overflow: hidden;
       background: #e8edf3;
     }
-    .rich-content-scope .ph-svc-card-photo img {
+    .rich-content-scope .ph-svc-card-photo img,
+    .rich-content-scope .ph-svc-step-photo img {
       display: block;
       width: 100%;
       height: 100%;
@@ -76,13 +83,46 @@
       object-fit: cover;
       object-position: center;
     }
+    /* Square customer photos: the 250px width from the editor, centered in the card. */
+    .rich-content-scope .ph-svc-grid-2 .ph-svc-card-photo {
+      width: min(100%, 250px);
+      aspect-ratio: 1 / 1;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* 16:9 service photos fill the card so every card in the row matches. */
+    .rich-content-scope .ph-svc-grid:not(.ph-svc-grid-2) .ph-svc-card-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+    /* Process photos stay 16:9 and centered; capped when the steps stack. */
+    .rich-content-scope .ph-svc-step-photo {
+      width: min(100%, 320px);
+      aspect-ratio: 16 / 9;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 959px) {
+      .rich-content-scope .ph-svc-step .ph-svc-step-n {
+        position: static;
+        margin: 0 0 .55rem;
+      }
+    }
 
     @media (min-width: 640px) {
-      .rich-content-scope .ph-svc-grid,
+      .rich-content-scope .ph-svc-stats { grid-template-columns: repeat(3, 1fr); }
+      .rich-content-scope .ph-svc-photos { grid-template-columns: repeat(3, 1fr); }
+      .rich-content-scope .ph-svc-grid { grid-template-columns: repeat(2, 1fr); }
       .rich-content-scope .ph-svc-grid-2 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (min-width: 960px) {
+      .rich-content-scope .ph-svc-grid { grid-template-columns: repeat(3, 1fr); }
       .rich-content-scope .ph-svc-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .rich-content-scope .ph-svc-process { grid-template-columns: repeat(5, 1fr); gap: .7rem; }
+      .rich-content-scope .ph-svc-step { text-align: center; padding-top: 1.25rem; }
+      .rich-content-scope .ph-svc-step .ph-svc-ico { margin-left: auto; margin-right: auto; }
+      .rich-content-scope .ph-svc-step-n { position: static; margin: 0 auto .65rem; }
+      .rich-content-scope .ph-svc-step-photo { width: 100%; }
     }
   </style>
 </head>
@@ -92,30 +132,194 @@
       <div class="container">
         <div class="rich-text-body prose rich-content-scope">
           <div class="ph-svc">
+            <p class="ph-svc-lead">We can carry out overall product design for your kitchen project based on your requirements. Our factory makes exclusive customized products for you with fast packing and shipment.</p>
+
+            <div class="ph-svc-stats">
+              <div class="ph-svc-stat"><strong>1987</strong><span>Manufacturing since</span></div>
+              <div class="ph-svc-stat"><strong>25,000 m²</strong><span>In-house production</span></div>
+              <div class="ph-svc-stat"><strong>5,000+</strong><span>Kitchen projects</span></div>
+            </div>
+
+            <div class="ph-svc-photos">
+              <figure class="ph-svc-photo">
+                <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/09/img-e8b1c038688446d9.webp" alt="Fiber laser cutting stainless steel kitchen equipment parts" width="1200" height="900" loading="eager">
+                <figcaption>Cutting — panels cut to the project spec</figcaption>
+              </figure>
+              <figure class="ph-svc-photo">
+                <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/09/img-639c9fa9dbc046df.webp" alt="CNC press brake forming stainless steel work table parts" width="1200" height="900" loading="lazy">
+                <figcaption>Forming - Custom products made to your requirements</figcaption>
+              </figure>
+              <figure class="ph-svc-photo">
+                <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/09/img-14ea145b1c818d3b.webp" alt="Stainless steel parts staged in the factory warehouse for export packing" width="1200" height="900" loading="lazy">
+                <figcaption>Staging — parts ready for knock-down packing</figcaption>
+              </figure>
+            </div>
+
+            <h2>Source factory provides high-quality products and services</h2>
+            <p>We are a factory specializing in the production of commercial kitchen equipment. We have advanced machinery, professional staff, high-quality raw materials and rich export experience, providing solid backing for your business</p>
+
             <h2>Who are our target customers?</h2>
             <div class="ph-svc-grid ph-svc-grid-2">
               <div class="ph-svc-card">
                 <figure class="ph-svc-card-photo">
-                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-582927d9693596f5.webp" alt="Chefs working a hotel banquet kitchen line" width="400" height="210" loading="lazy">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-582927d9693596f5.webp" alt="Chefs working a hotel banquet kitchen line" width="250" height="250" loading="lazy">
                 </figure>
                 <h3>Hotels &amp; banquet kitchens</h3>
                 <p>We have extensive experience to carry out reasonable overall design according to kitchen dimensions, achieving hygienic and efficient food production.</p>
               </div>
               <div class="ph-svc-card">
-                <span class="ph-svc-ico" aria-hidden="true"></span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-8b222a5851f98c23.webp" alt="Restaurant service kitchen with stainless prep tables and a heated display" width="250" height="250" loading="lazy">
+                </figure>
                 <h3>Restaurant &amp; QSR chains</h3>
                 <p>We supply matching products of reliable quality and user-friendly design for various applications. With our own production lines, we maintain sufficient inventory and consistent product quality.</p>
               </div>
               <div class="ph-svc-card">
-                <span class="ph-svc-ico" aria-hidden="true"></span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-d8de2d66a3576e69.webp" alt="Stainless kitchen equipment being loaded into a shipping container" width="250" height="250" loading="lazy">
+                </figure>
                 <h3>Kitchen contractors</h3>
                 <p>Based on your drawings and budget, we can recommend suitable products and deliver one-stop solutions covering procurement up to container loading.</p>
               </div>
               <div class="ph-svc-card">
-                <span class="ph-svc-ico" aria-hidden="true"></span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-c33b0b4916be3125.webp" alt="Factory floor with rows of stainless work tables ready for distributors" width="250" height="250" loading="lazy">
+                </figure>
                 <h3>Importers &amp; distributors</h3>
                 <p>As your business partner, we supply premium products at competitive prices with mass production capacity. Let’s grow together.</p>
               </div>
+            </div>
+
+            <h2>What we take on</h2>
+            <div class="ph-svc-grid">
+              <div class="ph-svc-card">
+                <span class="ph-svc-num">01</span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-52cb0ec05764c003.webp" alt="Technician inspecting a custom stainless work table in the factory" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Custom fabrication</h3>
+                <p>Custom length, width, height and material grade available upon request to satisfy your requirements.</p>
+              </div>
+              <div class="ph-svc-card">
+                <span class="ph-svc-num">02</span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-cc51bcc3ad210907.webp" alt="Inspector checking a stainless tabletop beside coil stock" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>OEM &amp; private label</h3>
+                <p>As an in-house manufacturer, we carry out real-time quality inspection covering raw material incoming, production and shipment to ensure reliable product quality.</p>
+              </div>
+              <div class="ph-svc-card">
+                <span class="ph-svc-num">03</span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-da12941ce8f76bea.webp" alt="Engineer reviewing a fabrication drawing on screen and paper" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Drawing-based quoting</h3>
+                <p>Send a CAD, a hand sketch, or a competitor sample spec. We confirm what the factory can build before you order.</p>
+              </div>
+              <div class="ph-svc-card">
+                <span class="ph-svc-num">04</span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-5fee3542c89aa1f5.webp" alt="Worker assembling a knock-down stainless table from flat panels" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Knock-down export packing</h3>
+                <p>Our products are optimized for easy assembly. The reduced size enables more convenient and fast transportation.</p>
+              </div>
+              <div class="ph-svc-card">
+                <span class="ph-svc-num">05</span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-511f788153e410c8.webp" alt="Inspection camera beside export documents and a crated work table" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Inspection photos &amp; documents</h3>
+                <p>Production photos, packing lists, and export paperwork issued with the shipment — not after you chase them.</p>
+              </div>
+              <div class="ph-svc-card">
+                <span class="ph-svc-num">06</span>
+                <figure class="ph-svc-card-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-d4c34acacfde47db.webp" alt="Support specialist on a phone call with spare parts on the desk" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>After-sales support</h3>
+                <p>WhatsApp follow-up on spare parts, repeat sizes, and the next outlet so the spec stays consistent.</p>
+              </div>
+            </div>
+
+            <h2>How a project runs</h2>
+            <div class="ph-svc-process">
+              <div class="ph-svc-step">
+                <span class="ph-svc-step-n">1</span>
+                <figure class="ph-svc-step-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-9380fd1da47363f6.webp" alt="Project brief reviewed against a kitchen layout and a sample sink" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Share the brief</h3>
+                <p>Order details: layout, dimensions, quantity, destination port.</p>
+              </div>
+              <div class="ph-svc-step">
+                <span class="ph-svc-step-n">2</span>
+                <figure class="ph-svc-step-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-5d63e443e14f2241.webp" alt="Engineer checking a part dimension against the drawing" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Confirm the spec</h3>
+                <p>We will promptly reply with product dimensions, quantity, material, packaging method and answer any follow-up questions.</p>
+              </div>
+              <div class="ph-svc-step">
+                <span class="ph-svc-step-n">3</span>
+                <figure class="ph-svc-step-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-f469ee1c359989b8.webp" alt="Estimator preparing a factory quote with a delivery calendar" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Factory quote</h3>
+                <p>We quote based on product dimensions, quantity, material and packaging method, and provide the specific delivery date.</p>
+              </div>
+              <div class="ph-svc-step">
+                <span class="ph-svc-step-n">4</span>
+                <figure class="ph-svc-step-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-cdab79fbd7cc7a62.webp" alt="Laser cutter and press brake forming stainless kitchen parts" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Produce &amp; inspect</h3>
+                <p>Cutting, punching, bending, and finishing on the 25,000 m² campus. QC photos before packing.</p>
+              </div>
+              <div class="ph-svc-step">
+                <span class="ph-svc-step-n">5</span>
+                <figure class="ph-svc-step-photo">
+                  <img src="https://phcommercialkitchen.com/assets/uploads/images/2026/11/img-ae80b78c63758e27.webp" alt="Packed equipment staged beside a container for shipment" width="640" height="360" loading="lazy">
+                </figure>
+                <h3>Pack, ship, support</h3>
+                <p>Knock-down crates, packing lists, and WhatsApp support for the next repeat order.</p>
+              </div>
+            </div>
+
+            <h2>What to send for a quote</h2>
+            <ul class="ph-svc-check">
+              <li>Kitchen layout or a simple sketch of table positions</li>
+              <li>Length × depth × height, or a competitor model to match</li>
+              <li>Stainless grade (201 or 304) and backsplash / undershelf preference</li>
+              <li>Quantity, destination port, and whether you need OEM marks</li>
+              <li>Target date — new opening, renovation, or chain rollout</li>
+            </ul>
+            <p>Incomplete briefs still get a reply. A complete brief gets a buildable quote.</p>
+
+            <h2>Services FAQ</h2>
+            <div class="ph-svc-faq">
+              <div class="ph-svc-qa">
+                <h3>Is this a full kitchen EPC / construction service?</h3>
+                <p>No. We manufacture stainless prep furniture and support the order as a factory project — spec, fabrication, packing, and export documents. Civil works, electrical, and on-site kitchen installation are handled by your local contractor. We supply the drawings and packing lists they need.</p>
+              </div>
+              <div class="ph-svc-qa">
+                <h3>Can you match an existing table in a chain kitchen?</h3>
+                <p>Yes. Send the current size, photos, and any drawing. We confirm a repeatable spec so later outlets stay consistent.</p>
+              </div>
+              <div class="ph-svc-qa">
+                <h3>Do you only sell work tables and overshelves?</h3>
+                <p>Those are the live catalog lines on this site. If your project also needs other stainless prep items, list them on the RFQ and we will say what the factory can add.</p>
+              </div>
+              <div class="ph-svc-qa">
+                <h3>Who owns the tooling or OEM artwork?</h3>
+                <p>Your logos and carton marks stay yours. Standard table tooling stays at the factory for repeat orders.</p>
+              </div>
+            </div>
+
+            <div class="ph-svc-cta">
+              <h2>Ready to spec a project?</h2>
+              <p>Send the layout, sizes, grade, and quantity. The export team will confirm what we can build and return a factory quote.</p>
+              <a class="ph-svc-btn" href="/en/pages/contact.html">Request a Project Quote</a>
             </div>
           </div>
         </div>
